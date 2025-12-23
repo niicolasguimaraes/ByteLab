@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByteLab | Soluções em Inteligência Artificial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                brand: {
+                  purple: '#8A2BE2', // Um roxo vibrante
+                  dark: '#050505',   // Preto quase absoluto
+                  light: '#F3F4F6'   // Branco/Cinza claro
+                }
+              },
+              animation: {
+                'spin-slow': 'spin 12s linear infinite',
+                'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        
+        /* O efeito do núcleo de IA */
+        .jarvis-core {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(138,43,226,0.4) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 50px rgba(138, 43, 226, 0.3);
+        }
+
+        /* Anéis orbitais */
+        .jarvis-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: #8A2BE2;
+            border-bottom-color: rgba(138, 43, 226, 0.3);
+            animation: spin 8s linear infinite;
+        }
+        
+        .ring-1 { width: 100%; height: 100%; animation-duration: 8s; }
+        .ring-2 { width: 80%; height: 80%; animation-duration: 5s; animation-direction: reverse; border-top-color: #a855f7; }
+        .ring-3 { width: 60%; height: 60%; animation-duration: 12s; border-width: 1px; }
+
+        /* O ponto central brilhante */
+        .jarvis-center {
+            width: 40px;
+            height: 40px;
+            background-color: #8A2BE2;
+            border-radius: 50%;
+            box-shadow: 0 0 60px 20px #8A2BE2;
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<<body class="bg-brand-dark text-white font-sans overflow-x-hidden">
+
+    <div class="w-full bg-brand-purple/10 border-b border-brand-purple/20 py-2">
+        <div class="container mx-auto px-6 flex justify-center items-center gap-2">
+            <span class="flex h-2 w-2 relative">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-purple opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-purple"></span>
+            </span>
+            <p class="text-[10px] md:text-xs uppercase tracking-[0.2em] text-gray-400 font-medium text-center">
+                A <span class="text-white font-bold">ByteLab</span> ainda está em desenvolvimento, assim como este site.
+            </p>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-50 bg-brand-dark/80 backdrop-blur-md border-b border-white/10">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            
+            <div class="flex items-center group cursor-pointer">
+                <div class="h-10 w-10 bg-brand-purple rounded-lg flex items-center justify-center mr-3 shadow-[0_0_15px_rgba(138,43,226,0.5)] group-hover:rotate-12 transition-transform">
+                    <span class="font-black text-xl text-white">B</span>
+                </div>
+                <span class="text-xl font-bold tracking-tighter text-white">BYTE<span class="text-brand-purple">LAB</span></span>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#servicos" class="text-xs font-bold hover:text-brand-purple transition-colors uppercase tracking-widest text-gray-300">Serviços</a>
+                <a href="#sobre" class="text-xs font-bold hover:text-brand-purple transition-colors uppercase tracking-widest text-gray-300">Sobre</a>
+                <a href="#futuro" class="text-xs font-bold hover:text-brand-purple transition-colors uppercase tracking-widest text-purple-400 flex items-center">
+                    <span class="inline-block w-2 h-2 bg-brand-purple rounded-full animate-pulse mr-2"></span>
+                    Laboratório
+                </a>
+                <a href="#contato" class="bg-brand-purple hover:bg-purple-700 text-white px-6 py-2 rounded-full text-xs font-bold transition-all shadow-[0_0_20px_rgba(138,43,226,0.3)] hover:scale-105 active:scale-95">
+                    CONTATO
+                </a>
+            </nav>
+
+            <div class="md:hidden text-white text-3xl cursor-pointer">
+                ≡
+            </div>
+        </div>
+    </header>
+
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-1/2 h-1/2 bg-brand-purple/20 blur-[150px] rounded-full -z-10"></div>
+
+        <div class="container mx-auto px-6 flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+            
+            <div class="flex-1 text-center md:text-left z-10">
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-6">
+                    <span class="block text-white">A evolução é agora.</span>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-brand-purple animate-pulse-slow">O poder da IA.</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-xl mx-auto md:mx-0 mb-8 leading-relaxed">
+                    Integramos inteligência artificial avançada ao núcleo da sua empresa. Automatize, preveja e lidere o seu mercado com a ByteLab.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <button class="bg-brand-purple hover:bg-purple-700 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all shadow-[0_0_20px_rgba(138,43,226,0.5)] hover:shadow-[0_0_30px_rgba(138,43,226,0.8)]">
+                        Falar com Especialista
+                    </button>
+                    <button class="border border-white/20 hover:border-brand-purple text-gray-300 hover:text-white px-8 py-4 rounded-lg font-bold transition-all">
+                        Conhecer Soluções
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex-1 flex justify-center items-center relative z-10 my-10 md:my-0">
+                <div class="jarvis-core animate-pulse-slow">
+                    <div class="jarvis-ring ring-1"></div>
+                    <div class="jarvis-ring ring-2"></div>
+                    <div class="jarvis-ring ring-3"></div>
+                    <div class="jarvis-center"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+<section id="servicos" class="py-24 bg-brand-dark relative overflow-hidden">
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-brand-purple/5 blur-[120px] rounded-full"></div>
+
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-purple-500 font-bold tracking-widest uppercase text-sm mb-3">Soluções Inteligentes</h2>
+                <h3 class="text-4xl md:text-5xl font-extrabold">Como impulsionamos a sua empresa</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="group bg-white/5 border border-white/10 p-8 rounded-2xl hover:border-brand-purple/50 transition-all duration-500 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-brand-purple/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-purple transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-purple group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Automação de Processos</h4>
+                    <p class="text-gray-400 leading-relaxed">Elimine tarefas repetitivas com agentes de IA que executam fluxos de trabalho complexos 24/7, com erro zero.</p>
+                </div>
+
+                <div class="group bg-white/5 border border-white/10 p-8 rounded-2xl hover:border-brand-purple/50 transition-all duration-500 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-brand-purple/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-purple transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-purple group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Análise Preditiva</h4>
+                    <p class="text-gray-400 leading-relaxed">Transforme os seus dados históricos em previsões precisas para vendas, stock e tendências de mercado.</p>
+                </div>
+
+                <div class="group bg-white/5 border border-white/10 p-8 rounded-2xl hover:border-brand-purple/50 transition-all duration-500 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-brand-purple/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-purple transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-purple group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">IA Conversacional</h4>
+                    <p class="text-gray-400 leading-relaxed">Crie interfaces de atendimento que realmente compreendem o cliente, resolvendo problemas em segundos sem intervenção humana.</p>
+                </div>
+
+                <div class="group bg-white/5 border border-white/10 p-8 rounded-2xl hover:border-brand-purple/50 transition-all duration-500 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-brand-purple/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-purple transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-purple group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Visão Computacional</h4>
+                    <p class="text-gray-400 leading-relaxed">Análise automática de imagens e vídeos para controlo de qualidade, segurança e reconhecimento de padrões.</p>
+                </div>
+
+                <div class="group bg-white/5 border border-white/10 p-8 rounded-2xl hover:border-brand-purple/50 transition-all duration-500 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-brand-purple/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-purple transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-purple group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Estratégia de IA</h4>
+                    <p class="text-gray-400 leading-relaxed">Não sabe por onde começar? Nós desenhamos o roadmap completo para a transformação digital da sua empresa.</p>
+                </div>
+
+                <div class="group bg-white/5 border border-white/10 p-8 rounded-2xl hover:border-brand-purple/50 transition-all duration-500 hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-brand-purple/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-brand-purple transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-purple group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a2 2 0 11-4 0V4zM18 14.25a2.25 2.25 0 10-4.5 0V17.5a2.25 2.25 0 104.5 0v-3.25zM7 10.25a2.25 2.25 0 10-4.5 0V13.5a2.25 2.25 0 104.5 0v-3.25zM7 18.25a2.25 2.25 0 10-4.5 0V21.5a2.25 2.25 0 104.5 0v-3.25z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Sistemas à Medida</h4>
+                    <p class="text-gray-400 leading-relaxed">Desenvolvemos softwares únicos, criados do zero para resolver o problema específico que o seu negócio enfrenta.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <section id="sobre" class="py-24 bg-brand-dark">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                
+                <div class="flex-1 relative">
+                    <div class="absolute -top-4 -left-4 w-full h-full border-2 border-brand-purple/30 rounded-3xl -z-10"></div>
+                    
+                    <div class="overflow-hidden rounded-3xl border border-white/10 bg-neutral-900 aspect-video md:aspect-square flex items-center justify-center relative group">
+                        <div class="text-brand-purple/20 group-hover:scale-110 transition-transform duration-700">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" fill="currentColor" viewBox="0 0 16 16">
+                             <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                             <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                           </svg>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-purple/40 to-transparent opacity-60"></div>
+                    </div>
+
+                    <div class="absolute -bottom-8 -right-8 bg-brand-purple p-6 rounded-2xl shadow-2xl hidden md:block animate-bounce-slow">
+                        <span class="text-4xl font-bold block italic">IA</span>
+                        <span class="text-xs uppercase tracking-tighter">Pioneirismo Tecnológico</span>
+                    </div>
+                </div>
+
+                <div class="flex-1">
+                    <h2 class="text-purple-500 font-bold tracking-widest uppercase text-sm mb-3">Quem Somos</h2>
+                    <h3 class="text-4xl font-extrabold mb-6 leading-tight">A ByteLab não apenas segue a tecnologia. <br><span class="text-white/50">Nós a moldamos.</span></h3>
+                    
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        Nascemos da necessidade de desmistificar a Inteligência Artificial para o mundo corporativo. Na <strong>ByteLab</strong>, acreditamos que a IA não deve ser um luxo para poucas Big Techs, mas uma ferramenta vital para empresas que buscam eficiência, escala e precisão.
+                    </p>
+
+                    <div class="space-y-4 mb-10">
+                        <div class="flex items-start gap-4">
+                            <div class="mt-1 bg-brand-purple/20 p-1 rounded">
+                                <svg class="w-5 h-5 text-brand-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Inovação Pragmática</h4>
+                                <p class="text-sm text-gray-400">Não implementamos IA por ser "moda", mas onde ela gera lucro real.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="mt-1 bg-brand-purple/20 p-1 rounded">
+                                <svg class="w-5 h-5 text-brand-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Ética de Dados</h4>
+                                <p class="text-sm text-gray-400">Sistemas seguros, transparentes e em conformidade com as leis de dados.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#" class="inline-flex items-center text-brand-purple font-bold hover:text-white transition-colors group">
+                        CONHEÇA NOSSA CULTURA
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 group-hover:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <style>
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .animate-bounce-slow {
+            animation: bounce-slow 4s ease-in-out infinite;
+        }
+    </style>
+
+<section id="futuro" class="py-24 bg-brand-dark relative">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-brand-purple/5 blur-[120px] rounded-full -z-10"></div>
+
+        <div class="container mx-auto px-6">
+            <div class="mb-16">
+                <h2 class="text-purple-500 font-bold tracking-widest uppercase text-sm mb-3">Laboratório de Inovação</h2>
+                <h3 class="text-4xl font-extrabold">O Futuro está sendo <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-purple to-white">codificado aqui.</span></h3>
+                <p class="text-gray-400 mt-4 max-w-2xl">Conheça as tecnologias experimentais que estamos desenvolvendo na ByteLab para revolucionar o mercado nos próximos meses.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <div class="bg-neutral-900/50 border border-brand-purple/20 p-8 rounded-3xl relative overflow-hidden group">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="bg-brand-purple/10 text-brand-purple border border-brand-purple/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Status: Em Desenvolvimento</span>
+                        <span class="text-white/20 font-mono text-4xl">01</span>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3 group-hover:text-brand-purple transition-colors"> ByteRace </h4>
+                    <p class="text-gray-400 mb-6 leading-relaxed">Um aplicativo de caminhada ou corrida que disputam território através do Km exercitado. </p>
+                    
+                    <div class="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+                        <div class="bg-brand-purple h-full w-[75%] shadow-[0_0_10px_#8A2BE2] animate-pulse"></div>
+                    </div>
+                    <div class="flex justify-between mt-2 text-xs font-mono text-gray-500 uppercase tracking-tighter">
+                        <span>Fase de Testes</span>
+                        <span>75%</span>
+                    </div>
+                </div>
+
+                <div class="bg-neutral-900/50 border border-white/5 p-8 rounded-3xl relative overflow-hidden group">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="bg-white/5 text-gray-400 border border-white/10 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Status: Pesquisa</span>
+                        <span class="text-white/20 font-mono text-4xl">02</span>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3 group-hover:text-brand-purple transition-colors">Rede Neural com IA</h4>
+                    <p class="text-gray-400 mb-6 leading-relaxed">Uma rede Neural integrada com IA dentro da sua empresa ou residência, com o objetivo de atender o seu proprietário.</p>
+                    
+                    <div class="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+                        <div class="bg-white/20 h-full w-[30%] shadow-[0_0_10px_rgba(255,255,255,0.1)]"></div>
+                    </div>
+                    <div class="flex justify-between mt-2 text-xs font-mono text-gray-500 uppercase tracking-tighter">
+                        <span>Prova de Conceito</span>
+                        <span>30%</span>
+                    </div>
+                </div>
+
+                <div class="bg-neutral-900/50 border border-white/5 p-8 rounded-3xl relative overflow-hidden group">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="bg-brand-purple/10 text-brand-purple border border-brand-purple/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Status: Protótipo Alpha</span>
+                        <span class="text-white/20 font-mono text-4xl">03</span>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3 group-hover:text-brand-purple transition-colors">ByteVision Mobile</h4>
+                    <p class="text-gray-400 mb-6 leading-relaxed">Visão computacional ultra-rápida integrada diretamente em dispositivos móveis, sem dependência total de nuvem.</p>
+                    
+                    <div class="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+                        <div class="bg-brand-purple h-full w-[90%] shadow-[0_0_10px_#8A2BE2] animate-pulse"></div>
+                    </div>
+                    <div class="flex justify-between mt-2 text-xs font-mono text-gray-500 uppercase tracking-tighter">
+                        <span>Testes Beta Fechados</span>
+                        <span>90%</span>
+                    </div>
+                </div>
+
+                <div class="border-2 border-dashed border-brand-purple/30 p-8 rounded-3xl flex flex-col justify-center items-center text-center group hover:bg-brand-purple/5 transition-all">
+                    <div class="w-16 h-16 bg-brand-purple/20 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Seu projeto aqui?</h4>
+                    <p class="text-gray-400 text-sm mb-6 italic">Temos vagas abertas para parceiros estratégicos que queiram co-desenvolver soluções personalizadas.</p>
+                    <button class="text-brand-purple font-bold text-sm hover:underline uppercase tracking-widest">Entrar em Contato</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+<section id="contato" class="py-24 bg-brand-dark border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16">
+                
+                <div class="flex-1">
+                    <h2 class="text-purple-500 font-bold tracking-widest uppercase text-sm mb-3">Conecte-se</h2>
+                    <h3 class="text-4xl font-extrabold mb-6">Pronto para dar o próximo passo <span class="text-brand-purple">inteligente?</span></h3>
+                    <p class="text-gray-400 mb-10 max-w-md">Estamos prontos para analisar seu negócio e propor a melhor integração de IA para sua realidade.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 group">
+                            <div class="w-12 h-12 bg-white/5 border border-white/10 rounded-full flex items-center justify-center group-hover:border-brand-purple transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-brand-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase font-bold tracking-widest">E-mail</p>
+                                <p class="text-lg text-white">contatobytelab@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 group cursor-pointer">
+                            <div class="w-12 h-12 bg-white/5 border border-white/10 rounded-full flex items-center justify-center group-hover:border-brand-purple transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-brand-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 uppercase font-bold tracking-widest">WhatsApp</p>
+                                <p class="text-lg text-white">+55 (19) 99662-5228</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 pt-6">
+                            <a href="#" class="p-3 bg-white/5 rounded-lg hover:bg-brand-purple/20 transition-all border border-white/10 hover:border-brand-purple">
+                                <span class="text-xs font-bold uppercase">LinkedIn</span>
+                            </a>
+                            <a href="#" class="p-3 bg-white/5 rounded-lg hover:bg-brand-purple/20 transition-all border border-white/10 hover:border-brand-purple">
+                                <span class="text-xs font-bold uppercase">Instagram</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-1 bg-white/5 p-8 md:p-10 rounded-3xl border border-white/10 backdrop-blur-sm relative">
+                    <form action="#" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-500 mb-2">Nome</label>
+                                <input type="text" class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-purple transition-colors text-white" placeholder="Seu nome">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-gray-500 mb-2">Empresa</label>
+                                <input type="text" class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-purple transition-colors text-white" placeholder="Nome da empresa">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-2">Assunto</label>
+                            <select class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-purple transition-colors text-white appearance-none">
+                                <option>Automação de Processos</option>
+                                <option>Análise de Dados</option>
+                                <option>Consultoria Geral</option>
+                                <option>Outros</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-500 mb-2">Mensagem</label>
+                            <textarea rows="4" class="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-brand-purple transition-colors text-white" placeholder="Como podemos ajudar?"></textarea>
+                        </div>
+                        <button class="w-full bg-brand-purple hover:bg-purple-700 text-white font-bold py-4 rounded-lg transition-all shadow-[0_0_20px_rgba(138,43,226,0.3)]">
+                            ENVIAR MENSAGEM
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 bg-black border-t border-white/5">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            
+            <div class="flex items-center">
+                <div class="h-8 w-8 bg-brand-purple rounded flex items-center justify-center mr-3 font-bold text-lg">
+                    B
+                </div>
+                <span class="text-lg font-bold tracking-wider">BYTELAB</span>
+            </div>
+
+            <p class="text-gray-600 text-sm">
+                &copy; 2025 ByteLab. Todos os direitos reservados.
+            </p>
+
+            <nav class="flex gap-6 text-xs font-bold uppercase text-gray-500 tracking-widest">
+                <a href="#" class="hover:text-brand-purple transition-colors">Privacidade</a>
+                <a href="#" class="hover:text-brand-purple transition-colors">Termos</a>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>
